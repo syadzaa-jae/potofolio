@@ -1,3 +1,6 @@
+/* ============================================== */
+/* 1. PALET WARNA & PENGATURAN DASAR              */
+/* ============================================== */
 :root {
     --primary-color: #4f46e5; 
     --bg-color: #f9fafb;     
@@ -5,7 +8,6 @@
     --text-color: #1f2937;   
     --transition: all 0.3s ease; 
 }
-
 
 * { 
     margin: 0; padding: 0;   /* Hapus semua jarak spasi bawaan dari komputer */
@@ -41,6 +43,12 @@ body {
     border-radius: 8px;       /* Tumpulkan ujung kotak agar sedikit melengkung */
     cursor: pointer;          /* Ubah ikon panah mouse menjadi gambar tangan */
     border: none;             /* Hilangkan garis pinggir tombol */
+    transition: var(--transition);
+}
+
+.btn:hover {
+    opacity: 0.9;
+    transform: translateY(-2px);
 }
   
 /* Mewarnai tombol menggunakan warna utama dari palet */
@@ -73,6 +81,10 @@ body {
     text-decoration: none; color: black; 
 }
 
+.logo span {
+    color: var(--primary-color);
+}
+
 /* Wadah untuk daftar link menu */
 .nav-links { 
     display: flex; align-items: center; gap: 20px; /* Beri jarak (gap) 20px antar menu */
@@ -97,6 +109,17 @@ body {
 .hero-container { 
     display: flex; justify-content: space-between; 
     align-items: center; gap: 40px; 
+}
+
+/* Label kecil "Selamat datang" */
+.badge {
+    display: inline-block;
+    background-color: #e0e7ff;
+    color: var(--primary-color);
+    padding: 5px 14px;
+    border-radius: 20px;
+    font-size: 0.9rem;
+    font-weight: bold;
 }
 
 /* Ukuran teks sambutan */
@@ -161,7 +184,7 @@ body {
 .timeline-content h4 { font-size: 0.95rem; color: #666; margin-bottom: 10px; font-weight: normal; }
 
 /* ============================================== */
-/* 6. GRID KARTU (Kotak-kotak Skills & Blog)      */
+/* 6. GRID KARTU (Kotak-kotak Skills & Funding)   */
 /* ============================================== */
 
 /* Sistem canggih penyusun kotak otomatis */
@@ -180,6 +203,25 @@ body {
     transition: var(--transition); 
 }
 
+.funding-card h3 {
+    margin-bottom: 15px;
+}
+
+.funding-card p {
+    margin: 15px 0 20px 0;
+    color: #555;
+}
+
+/* Agar gambar di kartu funding tampil rapi (tidak ikut bulat seperti foto profil) */
+.funding-card img.funding-title-image {
+    width: 120px;
+    height: auto;
+    border-radius: 8px;
+    object-fit: contain;
+    border: none;
+    box-shadow: none;
+}
+
 /* Efek melayang saat kartu disentuh mouse */
 .skill-card:hover, .funding-card:hover {
     transform: translateY(-5px); /* Geser posisinya 5 pixel ke arah atas */
@@ -194,6 +236,7 @@ body {
 .contact-box { 
     max-width: 500px; margin: 0 auto; 
     background: white; padding: 30px; border-radius: 12px; 
+    border: 1px solid #ddd;
 }
 
 /* Kolom isian teks */
@@ -215,35 +258,24 @@ input, textarea {
     
     /* Ubah daftar menu yang tadinya menyamping jadi menumpuk ke bawah (dropdown) */
     .nav-links {
+        display: none;
         position: absolute; top: 100%; left: 0; width: 100%;
         background: white; flex-direction: column; /* Bariskan secara vertikal/kolom */
         text-align: center; padding: 20px 0; 
-        box-shadow: 0 4px 6px rgba(0,0,0,0.1);
-        
-        /* Trik menyembunyikan menu tanpa menghilangkan elemennya dari HTML */
-        clip-path: polygon(0 0, 100% 0, 100% 0, 0 0);
-        transition: 0.3s ease-in-out;
+        box-shadow: 0 4px 10px rgba(0,0,0,0.1);
     }
 
-    /* Saat tombol ditekan, JavaScript akan memanggil class ini untuk membuka menu */
     .nav-links.active {
-        clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%);
+        display: flex;
     }
 
-    /* Karena layar HP sempit, teks dan gambar sambutan harus ditumpuk Atas-Bawah */
+    /* Susun foto profil dan teks sambutan jadi atas-bawah di layar HP */
     .hero-container {
-        flex-direction: column-reverse; /* column-reverse = gambar jadi di atas, teks di bawah */
-        text-align: center; /* Rata tengahkan teks */
+        flex-direction: column-reverse;
+        text-align: center;
     }
-    
-    .hero-buttons { margin-top: 20px; }
-}
 
-.funding-title-image {
-    max-width: 800px;
-    height: 400px;
-    border-radius: 12px;
-    object-fit: cover;
-    border: 4px solid white;
-    box-shadow: 0 6px 15px rgba(0,0,0,0,0.15);
+    .hero-content h1 {
+        font-size: 2rem;
+    }
 }
